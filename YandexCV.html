@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yandex - CV</title>
+<style>
+  :root{
+    --bg: #0a0b0d;
+    --bg-panel: #111318;
+    --bg-panel-2: #15181e;
+    --line: #23262e;
+    --text: #eef0ee;
+    --text-dim: #8b909c;
+    --text-faint: #565b66;
+    --amber: #ffb020;
+    --amber-dim: #7a5b19;
+    --steel: #5b9dd9;
+    --green: #5fd97a;
+    --sans: Arial, Helvetica, sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  html{ background:var(--bg); }
+
+  body{
+    background: var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    padding: 64px 24px 100px;
+  }
+
+  .wrap{ max-width: 880px; margin:0 auto; }
+
+  .panel{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin-bottom:22px;
+    padding: 28px 32px;
+  }
+
+  h1,h2,h3{ font-family:var(--sans); font-weight:700; }
+
+  .status-row{
+    display:flex; align-items:center; gap:10px;
+    font-size:13px; color:var(--green);
+    margin-bottom:20px;
+  }
+  .status-row .blink{
+    width:7px; height:7px; border-radius:50%; background:var(--green);
+    box-shadow:0 0 8px var(--green);
+    animation: blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  .name{ font-size: clamp(34px, 5vw, 52px); color:var(--text); line-height:1.1; }
+  .name .patronymic{ color:var(--text-faint); font-weight:400; font-size:0.45em; display:block; margin-top:8px; }
+
+  .role-target{
+    margin-top:18px;
+    font-size:16px; color:var(--text-dim);
+  }
+  .role-target b{ color:var(--amber); font-weight:700; }
+
+  .meta-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:24px;
+  }
+  .chip{
+    font-size:13px;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--text-dim);
+    background:var(--bg-panel-2);
+  }
+  .chip a{ color:inherit; text-decoration:none; }
+  .chip a:hover{ color:var(--amber); }
+  .chip.accent{ border-color:var(--amber-dim); color:var(--amber); }
+
+  .section-label{
+    font-size:13px; color:var(--text-faint);
+    text-transform:uppercase;
+    margin: 40px 0 12px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+  }
+
+  p{ color:var(--text-dim); font-size:15px; }
+  p + p{ margin-top:12px; }
+  .lede{ color:var(--text); font-size:16.5px; }
+  strong{ color:var(--text); font-weight:700; }
+
+  .edu-row{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  .edu-name{ font-size:17px; color:var(--text); font-weight:700; }
+  .edu-tag{ font-size:12px; color:var(--steel); border:1px solid rgba(91,157,217,0.3); background:rgba(91,157,217,0.08); padding:4px 10px; border-radius:5px; white-space:nowrap; }
+  .edu-sub{ color:var(--text-dim); font-size:14.5px; margin-top:6px; }
+
+  .project{ padding-bottom:24px; margin-bottom:24px; border-bottom:1px solid var(--line); }
+  .project:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .project-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+  .project-title{ font-size:19px; color:var(--text); font-weight:700; }
+  .project-title a{ color:inherit; text-decoration:none; border-bottom:1px dashed var(--text-faint); }
+  .project-title a:hover{ color:var(--amber); border-color:var(--amber); }
+  .project-status{ font-size:11px; color:var(--green); border:1px solid rgba(95,217,122,0.3); background:rgba(95,217,122,0.08); padding:3px 9px; border-radius:4px; }
+  .stack-line{ font-size:12.5px; color:var(--text-faint); margin-bottom:14px; }
+  .stack-line .k{ color:var(--steel); }
+  ul.arch{ list-style:none; }
+  ul.arch li{ position:relative; padding-left:18px; color:var(--text-dim); font-size:14.5px; margin-bottom:8px; }
+  ul.arch li::before{ content:"-"; position:absolute; left:0; color:var(--amber); }
+  .legacy-note{ margin-top:14px; padding:12px 14px; background:var(--bg-panel-2); border-left:2px solid var(--text-faint); border-radius:4px; font-size:13.5px; color:var(--text-faint); }
+  .legacy-note b{ color:var(--text-dim); }
+
+  .skill-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap:12px; }
+  .skill{
+    font-size:13.5px;
+    padding:12px 14px;
+    background:var(--bg-panel-2);
+    border:1px solid var(--line);
+    border-radius:7px;
+    color:var(--text);
+  }
+  .db-row{ margin-top:16px; font-size:13.5px; color:var(--text-dim); }
+  .db-row .k{ color:var(--amber); }
+
+  .diffline{
+    font-size:14px;
+    padding:9px 14px;
+    border-radius:5px;
+    margin-bottom:6px;
+    display:flex; gap:10px;
+    background:rgba(95,217,122,0.06);
+    border:1px solid rgba(95,217,122,0.18);
+  }
+  .diffline .plus{ color:var(--green); font-weight:700; }
+  .diffline .req{ color:var(--text-dim); }
+  .diffline .req b{ color:var(--text); }
+
+  .motivation{ font-size:15.5px; color:var(--text-dim); }
+
+  footer{
+    margin-top:40px;
+    text-align:center;
+    font-size:13px; color:var(--text-faint);
+  }
+
+  @media (max-width: 560px){
+    body{ padding: 40px 14px 70px; }
+    .panel{ padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="panel">
+    <h1 class="name">Евгений Глобин<span class="patronymic">Витальевич</span></h1>
+    <div class="role-target">Отклик на позицию: <b>Разработчик в команду динамических конфигов и экспериментов</b></div>
+    <div class="meta-row">
+      <span class="chip">Санкт-Петербург</span>
+      <span class="chip">Начал развитие 6 лет назад</span>
+      <span class="chip accent"><a href="https://outvue.me/?landing=1" target="_blank">outvue.me</a></span>
+      <span class="chip accent"><a href="https://dnnd.one/?yandex-review" target="_blank">dnnd.one</a></span>
+    </div>
+  </header>
+
+  <div class="panel">
+    <p class="lede">Начал развитие 6 лет назад. Сейчас учусь на 3 курсе <strong>ПГУПС</strong> на направлении «Информационная безопасность», а параллельно веду два своих продукта: сам придумываю архитектуру, сам пишу бэкенд и фронт, сам разбираюсь с базой данных и нагрузкой, когда она появляется.</p>
+    <p>В Яндекс подаюсь не наугад. Я много лет собирал пет-проекты именно с прицелом на то, чтобы прийти сюда не с пустыми руками, а с работающими системами, которые сам придумал и сам довёл до продакшена. Ниже два таких продукта, оба живые, оба сейчас работают.</p>
+  </div>
+
+  <div class="section-label">Образование</div>
+  <div class="panel">
+    <div class="edu-row">
+      <div>
+        <div class="edu-name">ПГУПС</div>
+        <div class="edu-sub">Информационная безопасность, 3 курс</div>
+      </div>
+      <div class="edu-tag">учусь сейчас</div>
+    </div>
+  </div>
+
+  <div class="section-label">Проекты</div>
+
+  <div class="panel">
+
+    <div class="project">
+      <div class="project-head">
+        <div class="project-title"><a href="https://outvue.me/?landing=1" target="_blank">Outvue</a></div>
+        <div class="project-status">в разработке, продакшен</div>
+      </div>
+      <div class="stack-line"><span class="k">стек:</span> TS, PostgreSQL, Redis, Nginx</div>
+      <p style="margin-bottom:12px; color:var(--text-dim); font-size:14.5px;">Fashion-соцсеть для российского рынка. Архитектуру, включая разделение сервисов по поддоменам и монетизацию, проектировал сам.</p>
+      <ul class="arch">
+        <li>Три поддомена (<b style="color:var(--text)">outvue.me</b>, <b style="color:var(--text)">studio.outvue.me</b>, <b style="color:var(--text)">club.outvue.me</b>) на общей инфраструктуре</li>
+        <li>Роутинг сразу двумя способами: через Nginx по путям и по поддоменам, JWT-cookie общие на уровне <span style="color:var(--amber);">.outvue.me</span></li>
+        <li>Один PWA-манифест на все три поддомена</li>
+        <li>Три источника дохода: внутренняя валюта, подписка, отдельные платные подписки на стилистов через YooKassa</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <div class="project-title"><a href="https://dnnd.one" target="_blank">dnnd.one</a></div>
+        <div class="project-status">продакшен</div>
+      </div>
+      <div class="stack-line"><span class="k">стек:</span> TS, Next.js, PostgreSQL, Telegram Bot API, AI-инференс</div>
+      <p style="margin-bottom:12px; color:var(--text-dim); font-size:14.5px;">CRM для репетиторов: расписание, оплаты, домашние задания, отдельный портал для ученика. Делал всё сам, от идеи до биллинга.</p>
+      <ul class="arch">
+        <li>AI разбирает расписание по скриншоту, распознаёт занятия и убирает дубли</li>
+        <li>Telegram-бот шлёт уведомления о занятиях, ДЗ и оплатах, синхронизирован с бэкендом в реальном времени</li>
+        <li>Подписка списывается через вебхуки ЮKassa, события уходят в серверную аналитику</li>
+        <li>Три отдельных портала (репетитор, ученик, родитель) на одной и той же модели данных</li>
+      </ul>
+      <div class="legacy-note">
+        <b>Первая версия dnnd.one была написана на C#</b> и делала совсем другое: искала тиммейтов. Продукт я потом полностью переосмыслил под другую нишу и переписал заново, включая архитектуру и стек.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">Стек</div>
+  <div class="panel">
+    <div class="skill-grid">
+      <div class="skill">TypeScript</div>
+      <div class="skill">C++</div>
+      <div class="skill">Python</div>
+      <div class="skill">C#</div>
+      <div class="skill">HTML / CSS / JS</div>
+    </div>
+    <div class="db-row"><span class="k">базы данных:</span> PostgreSQL, Redis, SQLite</div>
+  </div>
+
+  <div class="section-label">Что из требований вакансии закрываю</div>
+  <div class="panel">
+    <div class="diffline"><span class="plus">+</span><span class="req"><b>C++</b>: пишу, есть опыт проектирования сервисов</span></div>
+    <div class="diffline"><span class="plus">+</span><span class="req"><b>Python 3</b>: использую в своих проектах</span></div>
+    <div class="diffline"><span class="plus">+</span><span class="req"><b>SQL-подобные СУБД</b>: PostgreSQL и Redis в проде на обоих продуктах</span></div>
+    <div class="diffline"><span class="plus">+</span><span class="req"><b>Опыт проектирования</b>: архитектуру Outvue и dnnd.one придумывал и собирал сам, с нуля</span></div>
+  </div>
+
+  <div class="panel">
+    <p class="motivation">Готов рассмотреть стажировку или позицию без опыта. Два продукта в проде параллельно с учёбой на ИБ, наверное, это и есть мой ответ на вопрос, почему именно Яндекс.</p>
+  </div>
+
+</div>
+</body>
+</html>
